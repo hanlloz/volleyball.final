@@ -1,4 +1,3 @@
-
 (() => {
   const data = window.NETWORK_DATA;
   const sizeSelect = document.getElementById('size-select');
@@ -85,8 +84,7 @@
 
   function nodeTooltip(n) {
     const v = n.values;
-    return `${n.label} (${v.league || ''})
-PageRank: ${v.PageRank ?? '-'} | 轉入: ${v['In-weight'] ?? 0} 人次 | 轉出: ${v['Out-weight'] ?? 0} 人次`;
+    return `${n.label} (${v.league || ''})\nPageRank: ${v.PageRank ?? '-'} | 轉入: ${v['In-weight'] ?? 0} 人次 | 轉出: ${v['Out-weight'] ?? 0} 人次`;
   }
 
   const nodesDS = new vis.DataSet(data.nodes.map(n => ({
@@ -104,8 +102,7 @@ PageRank: ${v.PageRank ?? '-'} | 轉入: ${v['In-weight'] ?? 0} 人次 | 轉出:
     width: 1.5 + e.weight * 1.15,
     label: e.weight >= 2 ? String(Math.round(e.weight)) : '',
     font: { size: 12, color: '#334155', strokeWidth: 2, strokeColor: '#ffffff', align: 'middle' },
-    title: `${e.from} → ${e.to}（${Math.round(e.weight)} 人次）${e.players ? '
-球員：' + e.players : ''}`,
+    title: `${e.from} → ${e.to}（${Math.round(e.weight)} 人次）${e.players ? '\n球員：' + e.players : ''}`,
     arrows: { to: { enabled: data.directed, scaleFactor: 0.75 } },
     color: { color: '#94a3b8', highlight: '#ea580c', hover: '#2563eb' },
     smooth: { type: 'curvedCW', roundness: 0.14 }
