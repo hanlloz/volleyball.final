@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣男子排球五年球員流動網絡分析（2022–27）</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🏐 台灣男子排球五年球員流動網絡分析（2022–27）</h1>
+    <div class="meta">研究團隊：張詠涵、徐庭萱（412000696 / 412000019）</div>
+  </header>
+  <div class="layout">
+    <aside class="panel">
+      <div>
+        <label for="size-select">節點大小（數值指標）</label>
+        <select id="size-select"></select>
+      </div>
+      <div>
+        <label for="color-select">節點顏色（聯賽／分群／指標）</label>
+        <select id="color-select"></select>
+      </div>
+      <div>
+        <label for="weight-range">最小轉隊人次篩選：<span id="weight-val">1</span> 人次以上</label>
+        <input type="range" id="weight-range" min="1" max="9" step="1" value="1" />
+        <div class="hint">拉高可隱藏零星轉隊，凸顯「同隊班底集體移動」的主幹路線。</div>
+      </div>
+      <div>
+        <label>圖例</label>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="selection-info" class="detail-box"></div>
+      <button id="reset-btn" class="btn">重設視圖與篩選</button>
+    </aside>
+    <main id="network-wrap">
+      <div id="view-title"></div>
+      <div id="network"></div>
+    </main>
+  </div>
+  <footer>台灣男子排球企排 TVL → 職排 TPVL 五年球員流動網絡分析（2022–2027）｜張詠涵、徐庭萱（412000696 / 412000019）</footer>
+  <script>window.NETWORK_DATA = {"nodes": [{"id": "屏東台電", "label": "屏東台電", "x": 284.86, "y": 405.89, "values": {"rank": 8.0, "seasons": 3.0, "total_players": 43.0, "PageRank": 0.0223, "Hub": 0.0181, "Authority": 0.0284, "In-degree": 2.0, "Out-degree": 2.0, "In-weight": 2.0, "Out-weight": 2.0, "league": "企排TVL", "Louvain": "C3", "LPA": "C1", "GN": "C2"}}, {"id": "桃園臺灣產險", "label": "桃園臺灣產險", "x": -51.24, "y": 222.86, "values": {"rank": 10.0, "seasons": 3.0, "total_players": 43.0, "PageRank": 0.0182, "Hub": 0.2932, "Authority": 0.0, "In-degree": 0.0, "Out-degree": 5.0, "In-weight": 0.0, "Out-weight": 15.0, "league": "企排TVL", "Louvain": "C1", "LPA": "C1", "GN": "C1"}}, {"id": "臺北Conti", "label": "臺北Conti", "x": -206.83, "y": -155.71, "values": {"rank": 9.0, "seasons": 3.0, "total_players": 43.0, "PageRank": 0.0182, "Hub": 0.0308, "Authority": 0.0, "In-degree": 0.0, "Out-degree": 3.0, "In-weight": 0.0, "Out-weight": 5.0, "league": "企排TVL", "Louvain": "C3", "LPA": "C1", "GN": "C2"}}, {"id": "連莊", "label": "連莊", "x": 65.38, "y": -177.74, "values": {"rank": 7.0, "seasons": 3.0, "total_players": 43.0, "PageRank": 0.0281, "Hub": 0.3581, "Authority": 0.0199, "In-degree": 2.0, "Out-degree": 4.0, "In-weight": 4.0, "Out-weight": 15.0, "league": "企排TVL", "Louvain": "C2", "LPA": "C2", "GN": "C1"}}, {"id": "雲林美津濃", "label": "雲林美津濃", "x": 308.85, "y": -29.16, "values": {"rank": 12.0, "seasons": 3.0, "total_players": 43.0, "PageRank": 0.0182, "Hub": 0.1289, "Authority": 0.0, "In-degree": 0.0, "Out-degree": 5.0, "In-weight": 0.0, "Out-weight": 7.0, "league": "企排TVL", "Louvain": "C2", "LPA": "C2", "GN": "C1"}}, {"id": "彰化三大有線", "label": "彰化三大有線", "x": -188.03, "y": 54.57, "values": {"rank": 6.0, "seasons": 2.0, "total_players": 28.0, "PageRank": 0.0328, "Hub": 0.039, "Authority": 0.0073, "In-degree": 2.0, "Out-degree": 2.0, "In-weight": 3.0, "Out-weight": 3.0, "league": "企排TVL", "Louvain": "C3", "LPA": "C2", "GN": "C3"}}, {"id": "臺中太陽神", "label": "臺中太陽神", "x": 79.19, "y": 161.77, "values": {"rank": 11.0, "seasons": 1.0, "total_players": 15.0, "PageRank": 0.0182, "Hub": 0.0325, "Authority": 0.0, "In-degree": 0.0, "Out-degree": 3.0, "In-weight": 0.0, "Out-weight": 6.0, "league": "企排TVL", "Louvain": "C3", "LPA": "C2", "GN": "C3"}}, {"id": "台鋼天鷹", "label": "台鋼天鷹", "x": -30.99, "y": -420.0, "values": {"rank": 1.0, "seasons": 2.0, "total_players": 31.0, "PageRank": 0.3407, "Hub": 0.0278, "Authority": 0.1194, "In-degree": 7.0, "Out-degree": 1.0, "In-weight": 11.0, "Out-weight": 1.0, "league": "職排TPVL", "Louvain": "C2", "LPA": "C2", "GN": "C1"}}, {"id": "桃園獵光雲豹", "label": "桃園獵光雲豹", "x": -262.5, "y": 402.49, "values": {"rank": 5.0, "seasons": 2.0, "total_players": 28.0, "PageRank": 0.0482, "Hub": 0.0101, "Authority": 0.2863, "In-degree": 5.0, "Out-degree": 1.0, "In-weight": 13.0, "Out-weight": 3.0, "league": "職排TPVL", "Louvain": "C1", "LPA": "C1", "GN": "C1"}}, {"id": "臺中連莊", "label": "臺中連莊", "x": 244.54, "y": -405.68, "values": {"rank": 2.0, "seasons": 2.0, "total_players": 28.0, "PageRank": 0.3265, "Hub": 0.0216, "Authority": 0.3079, "In-degree": 3.0, "Out-degree": 1.0, "In-weight": 12.0, "Out-weight": 2.0, "league": "職排TPVL", "Louvain": "C2", "LPA": "C2", "GN": "C1"}}, {"id": "臺北伊斯特", "label": "臺北伊斯特", "x": 161.27, "y": -75.45, "values": {"rank": 4.0, "seasons": 2.0, "total_players": 28.0, "PageRank": 0.0487, "Hub": 0.04, "Authority": 0.1934, "In-degree": 5.0, "Out-degree": 3.0, "In-weight": 10.0, "Out-weight": 3.0, "league": "職排TPVL", "Louvain": "C1", "LPA": "C1", "GN": "C1"}}, {"id": "新竹可利工程師", "label": "新竹可利工程師", "x": -404.52, "y": 16.15, "values": {"rank": 3.0, "seasons": 1.0, "total_players": 16.0, "PageRank": 0.0801, "Hub": 0.0, "Authority": 0.0373, "In-degree": 4.0, "Out-degree": 0.0, "In-weight": 7.0, "Out-weight": 0.0, "league": "職排TPVL", "Louvain": "C1", "LPA": "C1", "GN": "C1"}}], "edges": [{"id": "e0", "from": "屏東台電", "to": "彰化三大有線", "weight": 1.0, "players": "陳玠廷"}, {"id": "e1", "from": "屏東台電", "to": "臺北伊斯特", "weight": 1.0, "players": "曾祥銘"}, {"id": "e2", "from": "桃園臺灣產險", "to": "桃園獵光雲豹", "weight": 8.0, "players": "洪熙鈞、鄭玉森、陳政錡、李權紘、愛妳、李尼希米、林謙、甘茂宏"}, {"id": "e3", "from": "桃園臺灣產險", "to": "臺北伊斯特", "weight": 4.0, "players": "郭其昌、陳冠中、劉少宇、陳柏勳"}, {"id": "e4", "from": "桃園臺灣產險", "to": "台鋼天鷹", "weight": 1.0, "players": "劉昱麟"}, {"id": "e5", "from": "桃園臺灣產險", "to": "屏東台電", "weight": 1.0, "players": "曾祥銘"}, {"id": "e6", "from": "桃園臺灣產險", "to": "新竹可利工程師", "weight": 1.0, "players": "黃意凱"}, {"id": "e7", "from": "臺北Conti", "to": "台鋼天鷹", "weight": 2.0, "players": "周冠宇、林聖恩"}, {"id": "e8", "from": "臺北Conti", "to": "新竹可利工程師", "weight": 2.0, "players": "周子揚、陳朝璽"}, {"id": "e9", "from": "臺北Conti", "to": "屏東台電", "weight": 1.0, "players": "李瑋軒"}, {"id": "e10", "from": "連莊", "to": "臺中連莊", "weight": 9.0, "players": "吳宗軒、宋柏霆、張昀亮、施宗諭、施琅、林冠洲、汪秉勳、莊哲育、黃謙巽"}, {"id": "e11", "from": "連莊", "to": "台鋼天鷹", "weight": 2.0, "players": "盧清銓、呂慶鴻"}, {"id": "e12", "from": "連莊", "to": "桃園獵光雲豹", "weight": 2.0, "players": "劉鴻敏、呂姜耀凱"}, {"id": "e13", "from": "連莊", "to": "臺北伊斯特", "weight": 2.0, "players": "陳冠銘、高偉誠"}, {"id": "e14", "from": "雲林美津濃", "to": "臺中連莊", "weight": 2.0, "players": "許廷恩、林嘉偉"}, {"id": "e15", "from": "雲林美津濃", "to": "臺北伊斯特", "weight": 2.0, "players": "洪榮發、温逸凱"}, {"id": "e16", "from": "雲林美津濃", "to": "台鋼天鷹", "weight": 1.0, "players": "許睿恩"}, {"id": "e17", "from": "雲林美津濃", "to": "桃園獵光雲豹", "weight": 1.0, "players": "許美中"}, {"id": "e18", "from": "雲林美津濃", "to": "連莊", "weight": 1.0, "players": "柯凱傑"}, {"id": "e19", "from": "彰化三大有線", "to": "台鋼天鷹", "weight": 2.0, "players": "柯宗甫、陳玠廷"}, {"id": "e20", "from": "彰化三大有線", "to": "臺北伊斯特", "weight": 1.0, "players": "賴建豪"}, {"id": "e21", "from": "臺中太陽神", "to": "連莊", "weight": 3.0, "players": "吳宗軒、施宗諭、高偉誠"}, {"id": "e22", "from": "臺中太陽神", "to": "彰化三大有線", "weight": 2.0, "players": "柯宗甫、陳恩得"}, {"id": "e23", "from": "臺中太陽神", "to": "桃園獵光雲豹", "weight": 1.0, "players": "高得益"}, {"id": "e24", "from": "台鋼天鷹", "to": "臺中連莊", "weight": 1.0, "players": "柯宗甫"}, {"id": "e25", "from": "桃園獵光雲豹", "to": "新竹可利工程師", "weight": 3.0, "players": "李權紘、洪熙鈞、鄭玉森"}, {"id": "e26", "from": "臺中連莊", "to": "台鋼天鷹", "weight": 2.0, "players": "漢佳、蘇厚禎"}, {"id": "e27", "from": "臺北伊斯特", "to": "台鋼天鷹", "weight": 1.0, "players": "曾祥銘"}, {"id": "e28", "from": "臺北伊斯特", "to": "新竹可利工程師", "weight": 1.0, "players": "陳冠中"}, {"id": "e29", "from": "臺北伊斯特", "to": "桃園獵光雲豹", "weight": 1.0, "players": "陳冠銘"}], "directed": true, "numericColumns": ["seasons", "total_players", "PageRank", "Hub", "Authority", "In-degree", "Out-degree", "In-weight", "Out-weight"], "colorColumns": ["league", "Louvain", "LPA", "GN", "seasons", "total_players", "PageRank", "Hub", "Authority", "In-degree", "Out-degree", "In-weight", "Out-weight"], "categoryOrder": {"league": ["企排TVL", "職排TPVL"], "Louvain": ["C1", "C2", "C3"], "LPA": ["C1", "C2"], "GN": ["C1", "C2", "C3"]}, "defaultSize": "PageRank", "defaultColor": "league"};</script>
+  <script src="assets/network.js"></script>
+</body>
+</html>

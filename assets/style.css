@@ -1,0 +1,26 @@
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #f8fafc; color: #0f172a; }
+header { background: #0f172a; color: #fff; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+header h1 { margin: 0; font-size: 1.25rem; }
+header .meta { font-size: 0.9rem; color: #cbd5e1; }
+.layout { display: grid; grid-template-columns: 310px 1fr; gap: 16px; padding: 16px; max-width: 1440px; margin: 0 auto; min-height: calc(100vh - 110px); }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+.panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(15,23,42,.06); display: flex; flex-direction: column; gap: 14px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 6px; }
+select, input[type="range"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; }
+.hint { font-size: 0.8rem; color: #64748b; line-height: 1.45; }
+#network-wrap { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15,23,42,.06); overflow: hidden; min-height: 620px; }
+#network { width: 100%; height: 620px; }
+#view-title { position: absolute; top: 12px; left: 16px; background: rgba(255,255,255,0.92); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; pointer-events: none; z-index: 5; }
+.legend { display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(15,23,42,.25); flex-shrink: 0; }
+.detail-box { background: #f1f5f9; border-radius: 8px; padding: 12px; font-size: 0.85rem; line-height: 1.55; }
+.detail-box h3 { margin: 0 0 6px; font-size: 1rem; color: #0f172a; }
+.detail-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.detail-table td { padding: 3px 0; border-bottom: 1px solid #e2e8f0; }
+.detail-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; cursor: pointer; font-weight: 600; }
+.btn:hover { background: #cbd5e1; }
+footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #64748b; }
