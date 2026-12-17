@@ -16,7 +16,7 @@
     league: '所屬聯賽 (League)',
     seasons: '參與賽季數 (Seasons)',
     total_players: '累積登錄人次 (Total Players)',
-    PageRank: '網頁排名 (PageRank)',
+    PageRank: '重要度分數 (PageRank)',
     Hub: '輸出樞紐 (Hub)',
     Authority: '輸入權威 (Authority)',
     'In-degree': '轉入隊數 (In-degree)',
@@ -31,15 +31,16 @@
     GN: 'GN 分群 (Girvan-Newman)'
   };
   const labelOf = col => COLUMN_LABELS[col] || col;
+  const HIDE_EXTRA_COLS = new Set(['In-weight', 'Out-weight', 'total_players']);
 
-  data.numericColumns.forEach(c => {
+  data.numericColumns.filter(c => !HIDE_EXTRA_COLS.has(c)).forEach(c => {
     const opt = document.createElement('option');
     opt.value = c; opt.textContent = labelOf(c);
     if (c === data.defaultSize) opt.selected = true;
     sizeSelect.appendChild(opt);
   });
 
-  data.colorColumns.forEach(c => {
+  data.colorColumns.filter(c => !HIDE_EXTRA_COLS.has(c)).forEach(c => {
     const opt = document.createElement('option');
     opt.value = c; opt.textContent = labelOf(c);
     if (c === data.defaultColor) opt.selected = true;
@@ -105,7 +106,7 @@
 
   function nodeTooltip(n) {
     const v = n.values;
-    return `${n.label} (${v.league || ''})\nPageRank: ${v.PageRank ?? '-'} | 轉入: ${v['In-weight'] ?? 0} 人次 | 轉出: ${v['Out-weight'] ?? 0} 人次`;
+    return `${n.label} (${v.league || ''})\nPageRank: ${v.PageRank ?? '-'} | 轉入隊數: ${v['In-degree'] ?? 0} | 轉出隊數: ${v['Out-degree'] ?? 0}`;
   }
 
   const nodesDS = new vis.DataSet(data.nodes.map(n => ({
@@ -142,7 +143,7 @@
     }
     const n = data.nodes.find(item => item.id === nodeId);
     if (!n) return;
-    const rowsHtml = Object.entries(n.values).map(([k, val]) =>
+    const rowsHtml = Object.entries(n.values).filter(([k]) => !HIDE_EXTRA_COLS.has(k)).map(([k, val]) =>
       `<tr><td>${labelOf(k)}</td><td>${val === null ? '-' : val}</td></tr>`
     ).join('');
     selectionBox.innerHTML = `<h3>${n.label}</h3><table class="detail-table">${rowsHtml}</table>`;
