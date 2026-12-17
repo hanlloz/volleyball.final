@@ -11,16 +11,37 @@
 
   const PALETTE = ['#2563eb','#ea580c','#16a34a','#9333ea','#0891b2','#dc2626','#ca8a04','#4f46e5','#db2777','#475569'];
 
+  const COLUMN_LABELS = {
+    rank: '排名 (Rank)',
+    league: '所屬聯賽 (League)',
+    seasons: '參與賽季數 (Seasons)',
+    total_players: '累積登錄人次 (Total Players)',
+    PageRank: '網頁排名 (PageRank)',
+    Hub: '輸出樞紐 (Hub)',
+    Authority: '輸入權威 (Authority)',
+    'In-degree': '轉入隊數 (In-degree)',
+    'Out-degree': '轉出隊數 (Out-degree)',
+    'In-weight': '轉入人次 (In-weight)',
+    'Out-weight': '轉出人次 (Out-weight)',
+    Eigenvector: '特徵向量中心性 (Eigenvector)',
+    Degree: '度中心性 (Degree)',
+    Betweenness: '中介中心性 (Betweenness)',
+    Louvain: 'Louvain 分群 (Louvain)',
+    LPA: '標籤傳播分群 (LPA)',
+    GN: 'GN 分群 (Girvan-Newman)'
+  };
+  const labelOf = col => COLUMN_LABELS[col] || col;
+
   data.numericColumns.forEach(c => {
     const opt = document.createElement('option');
-    opt.value = c; opt.textContent = c;
+    opt.value = c; opt.textContent = labelOf(c);
     if (c === data.defaultSize) opt.selected = true;
     sizeSelect.appendChild(opt);
   });
 
   data.colorColumns.forEach(c => {
     const opt = document.createElement('option');
-    opt.value = c; opt.textContent = c === 'league' ? 'league（所屬聯賽）' : c;
+    opt.value = c; opt.textContent = labelOf(c);
     if (c === data.defaultColor) opt.selected = true;
     colorSelect.appendChild(opt);
   });
@@ -77,7 +98,7 @@
     } else {
       const div = document.createElement('div');
       div.className = 'hint';
-      div.textContent = `淺藍（低）→ 深藍（高）：${colorCol}`;
+      div.textContent = `淺藍（低）→ 深藍（高）：${labelOf(colorCol)}`;
       legendBox.appendChild(div);
     }
   }
@@ -122,7 +143,7 @@
     const n = data.nodes.find(item => item.id === nodeId);
     if (!n) return;
     const rowsHtml = Object.entries(n.values).map(([k, val]) =>
-      `<tr><td>${k}</td><td>${val === null ? '-' : val}</td></tr>`
+      `<tr><td>${labelOf(k)}</td><td>${val === null ? '-' : val}</td></tr>`
     ).join('');
     selectionBox.innerHTML = `<h3>${n.label}</h3><table class="detail-table">${rowsHtml}</table>`;
   }
@@ -179,7 +200,7 @@
       };
     }));
 
-    viewTitle.textContent = `大小：${sizeCol}｜顏色：${colorCol}｜權重 ≥ ${minW}`;
+    viewTitle.textContent = `大小：${labelOf(sizeCol)}｜顏色：${labelOf(colorCol)}｜權重 ≥ ${minW}`;
     renderLegend(colorCol);
   }
 
