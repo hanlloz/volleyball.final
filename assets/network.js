@@ -21,8 +21,8 @@
     Authority: '輸入權威 (Authority)',
     'In-degree': '轉入隊數 (In-degree)',
     'Out-degree': '轉出隊數 (Out-degree)',
-    'In-weight': '轉入人次 (In-weight)',
-    'Out-weight': '轉出人次 (Out-weight)',
+    'In-weight': '轉入人數 (In-weight)',
+    'Out-weight': '轉出人數 (Out-weight)',
     Eigenvector: '特徵向量中心性 (Eigenvector)',
     Degree: '度中心性 (Degree)',
     Betweenness: '中介中心性 (Betweenness)',
@@ -31,7 +31,7 @@
     GN: 'GN 分群 (Girvan-Newman)'
   };
   const labelOf = col => COLUMN_LABELS[col] || col;
-  const HIDE_EXTRA_COLS = new Set(['In-weight', 'Out-weight', 'total_players']);
+  const HIDE_EXTRA_COLS = new Set(['Louvain', 'LPA', 'GN', 'total_players']);
 
   data.numericColumns.filter(c => !HIDE_EXTRA_COLS.has(c)).forEach(c => {
     const opt = document.createElement('option');
@@ -106,7 +106,7 @@
 
   function nodeTooltip(n) {
     const v = n.values;
-    return `${n.label} (${v.league || ''})\nPageRank: ${v.PageRank ?? '-'} | 轉入隊數: ${v['In-degree'] ?? 0} | 轉出隊數: ${v['Out-degree'] ?? 0}`;
+    return `${n.label} (${v.league || ''})\nPageRank: ${v.PageRank ?? '-'} | 轉入人數: ${v['In-weight'] ?? 0} | 轉出人數: ${v['Out-weight'] ?? 0}`;
   }
 
   const nodesDS = new vis.DataSet(data.nodes.map(n => ({
